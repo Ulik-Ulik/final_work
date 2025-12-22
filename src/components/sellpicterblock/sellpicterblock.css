@@ -1,0 +1,32 @@
+.extra-block {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  width: 90%;
+  margin: 10px auto;
+  padding: 15px;
+  border-radius: 10px;
+  min-height: 250px;
+  background-color: #f7c3d3; /* пример цвета, можно менять */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.extra-img img {
+  height: 250px;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* Адаптивность для планшета */
+@media (max-width: 991px) {
+  .extra-block {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .extra-img img {
+    height: 200px;
+  }
+}

@@ -1,7 +1,10 @@
 import Block from '../components/infobox/infobox.jsx'
+import Painter from '../assets/imgs/painter.png'
+import Style from '../assets/imgs/style.png'
+import Work from '../assets/imgs/work.png'
 function About() {
   return (
-    <>
+    <div style={{ display: "flex", flexDirection: "column",justifyContent: "center", alignItems: "center"}}>
 <Block 
 
   title="О художнице"
@@ -11,8 +14,9 @@ function About() {
    Меня вдохновляют простые вещи: линии города, случайные пятна света,
     несовершенство живых поверхностей. Картины рождаются медленно, 
     через наблюдение и внутренний диалог."
+    imgsrc={Painter}
     bgColor="#c0708b"
-    
+
 />
 
 <Block 
@@ -23,7 +27,9 @@ function About() {
   композициями, позволяя зрителю додумывать смысл самостоятельно. 
   Для меня важно, чтобы работа не диктовала ощущение, а создавал 
   пространство для личных переживаний и ассоциаций."
+  imgsrc={Style}
   bgColor="#717370"
+
   
 />
 
@@ -35,9 +41,11 @@ function About() {
   интерьера, личной истории или внутреннего состояния. Я верю, 
   что искусство не обязано объяснять себя — достаточно, чтобы оно 
   чувствовалось."
+  imgsrc={Work}
   bgColor="#c0708b"
+
 />
-    </>
+    </div>
   )
 }
 

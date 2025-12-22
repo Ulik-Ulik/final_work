@@ -1,6 +1,9 @@
 .footer{
     background-color: #1c1b22;
     font-size: 10px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
 }
 .footer p{
     font-size: 15px;

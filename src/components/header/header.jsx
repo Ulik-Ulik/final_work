@@ -1,39 +1,50 @@
-import React from "react";
-import { Link } from 'react-router-dom'
-import './header.css';
-import logo from '../../assets/imgs/logo2.png'
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import "./header.css";
+import logo from "../../assets/imgs/logo2.png";
 
-function HeaderBlock({ image, title, text }) {
+
+function HeaderBlock() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header id="header" className="header">    
-        <img src={logo} className="logo"></img>
-        <nav>
-            <ul className="pages">
+    <header id="header" className="header">
+      <img src={logo} className="logo" alt="logo" />
 
-              <li className="button">
-                  <Link to="/">О художнице</Link>  
-              </li>
+      <button
+        className="burger"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        ☰
+      </button>
 
-              <li className="button">
-                  <a href="transport.html">Обучение</a>  
-              </li>
+      <nav className={`nav ${menuOpen ? "open" : ""}`}>
+        <ul className="pages">
+          <li className="button">
+            <Link to="/" onClick={closeMenu}>
+              О художнице
+            </Link>
+          </li>
 
-              <li className="button">
-                  <a href="transport.html">Продажа работ</a>  
-              </li>
+          <li className="button">
+            <Link to="/education" onClick={closeMenu}>
+              Обучение
+            </Link>
+          </li>
 
-              <li className="button">
-                  <a href="transport.html">Аукцион работ</a>  
-              </li>
+          <li className="button">
+            <Link to="/sell" onClick={closeMenu}>
+              Продажа работ
+            </Link>
+          </li>
+        </ul>
+      </nav>
 
-            </ul>
-             
-        
-        </nav>
-        <button>консультация</button>
+      <button className="consult">консультация</button>
     </header>
   );
 }
-
 
 export default HeaderBlock;
